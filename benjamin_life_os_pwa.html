@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Benjamin Life OS</title>
+  <style>
+    :root{--bg:#0b1220;--card:#111b2e;--muted:#94a3b8;--text:#e5e7eb;--line:#23314f;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--chip:#17233a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#07101f);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);padding:env(safe-area-inset-top) 14px 90px}header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.9);backdrop-filter:blur(14px);padding:16px 0 10px;border-bottom:1px solid rgba(255,255,255,.06)}h1{font-size:23px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px}.grid{display:grid;gap:12px;margin-top:14px}.card{background:rgba(17,27,46,.92);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.2)}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.title{font-weight:700}.big{font-size:28px;font-weight:800}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-flex;gap:6px;align-items:center;background:var(--chip);border:1px solid var(--line);padding:6px 9px;border-radius:999px;font-size:12px;color:#cbd5e1}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(11,18,32,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.tab{background:transparent;color:var(--muted);border:0;padding:8px 2px;border-radius:12px;font-size:11px}.tab.active{color:white;background:#17233a}.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:800;background:var(--accent);color:#00111d;width:100%;font-size:15px}.btn.secondary{background:#1f2a44;color:#e2e8f0;border:1px solid var(--line)}.btn.ok{background:var(--ok);color:#06240f}.btn.warn{background:var(--warn);color:#221300}.btn.bad{background:#3b1720;color:#fecdd3;border:1px solid #7f1d1d}input,select{width:100%;background:#0b1426;color:white;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:16px}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.task{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}.task:last-child{border-bottom:0}.check{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#0b1426;display:grid;place-items:center}.task.done .check{background:var(--ok);color:#06240f;font-weight:900}.task.done .title{text-decoration:line-through;color:#94a3b8}.money{font-weight:800}.bar{height:10px;border-radius:999px;background:#0b1426;border:1px solid var(--line);overflow:hidden;margin-top:8px}.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);width:0%}.hidden{display:none!important}.toast{position:fixed;left:14px;right:14px;bottom:82px;background:#10203a;border:1px solid #2b4168;border-radius:14px;padding:12px;z-index:20;display:none}.section-title{font-size:16px;margin:4px 0 8px}.danger{color:#fecaca}.oktext{color:#86efac}.warntxt{color:#fde68a}.historyItem{padding:10px;border:1px solid var(--line);border-radius:14px;background:#0b1426;margin-top:8px}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi .card{padding:12px}.tiny{font-size:11px;color:var(--muted)}@media(min-width:780px){body{max-width:820px;margin:auto}.tabs{max-width:820px;margin:auto}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Benjamin Life OS</h1>
+  <div class="sub" id="todayLine"></div>
+</header>
+
+<main id="screen-dashboard" class="grid screen"></main>
+<main id="screen-income" class="grid screen hidden"></main>
+<main id="screen-tasks" class="grid screen hidden"></main>
+<main id="screen-funds" class="grid screen hidden"></main>
+<main id="screen-history" class="grid screen hidden"></main>
+
+<div class="toast" id="toast"></div>
+<nav class="tabs">
+  <button class="tab active" data-screen="dashboard">🏠<br>Pregled</button>
+  <button class="tab" data-screen="income">➕<br>Prilivi</button>
+  <button class="tab" data-screen="tasks">✅<br>Obaveze</button>
+  <button class="tab" data-screen="funds">🏦<br>Fondovi</button>
+  <button class="tab" data-screen="history">📜<br>Historija</button>
+</nav>
+
+<script>
+const KM = n => (Number(n)||0).toLocaleString('bs-BA',{minimumFractionDigits:2,maximumFractionDigits:2})+' KM';
+const key='ben_life_os_v1';
+const monthNames=['Januar','Februar','Mart','April','Maj','Juni','Juli','August','Septembar','Oktobar','Novembar','Decembar'];
+const principal=[377.19,379.07,380.97,382.87,384.78,386.70,388.63,390.57,392.52,394.48,396.45,398.43,400.41,402.41,404.42,406.44,408.47,410.51,412.56,414.62,416.69,418.77,420.86,422.96,425.07,427.19,429.32,431.47,433.62,435.78,437.96,440.15,442.14];
+function nowMonth(){const d=new Date();return {y:d.getFullYear(),m:d.getMonth()}}
+function monthLabel(y,m){return monthNames[m]+' '+y}
+function nextMonth(y,m){m++; if(m>11){m=0;y++} return {y,m}}
+function baseMonth(y,m){return {year:y,month:m,incomes:[],tasks:[
+ {id:'kredit',name:'Kredit',amount:444.55,done:false,dueDay:15,type:'fixed'},
+ {id:'kirija',name:'Kirija',amount:350,done:false,dueDay:1,type:'fixed'},
+ {id:'gorivo',name:'Gorivo plan',amount:200,done:false,dueDay:1,type:'planned'},
+ {id:'zivot',name:'Životni troškovi limit',amount:1300,done:false,dueDay:1,type:'planned'},
+ {id:'registracija',name:'Registracija fond',amount:60,done:false,dueDay:1,type:'fund'},
+ {id:'ai',name:'AI Academy fond',amount:150,done:false,dueDay:1,type:'fund'},
+ {id:'sigurnost',name:'Sigurnosni fond',amount:150,done:false,dueDay:1,type:'fund'},
+ {id:'kredit_extra',name:'Dodatno za kredit',amount:145,done:false,dueDay:1,type:'fund'}
+],notes:''}}
+function fresh(){const nm=nowMonth();return {settings:{baseIncome:2800,life:1300,bonusRules:{credit:40,auto:25,travel:20,safety:10,self:5},projectRules:{credit:50,auto:20,safety:20,self:10}},current:baseMonth(nm.y,nm.m),funds:{ai:0,safety:0,car:0,travel:0,registration:0,extraCredit:0,self:0},history:[],loan:{startRemaining:33,rate:444.55,principalIndex:0}}}
+let state=JSON.parse(localStorage.getItem(key)||'null')||fresh();
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function totalIncome(){return state.current.incomes.reduce((s,i)=>s+Number(i.amount||0),0)}
+function incomeByType(type){return state.current.incomes.filter(i=>i.type===type).reduce((s,i)=>s+Number(i.amount||0),0)}
+function tasksSum(){return state.current.tasks.reduce((s,t)=>s+Number(t.amount||0),0)}
+function remaining(){return totalIncome()-tasksSum()}
+function addIncome(){const type=document.getElementById('incType').value, amount=Number(document.getElementById('incAmount').value||0), date=document.getElementById('incDate').value||new Date().toISOString().slice(0,10), note=document.getElementById('incNote').value||''; if(!amount){toast('Unesi iznos.');return} state.current.incomes.push({id:crypto.randomUUID(),type,amount,date,note}); if(type==='bonus') applyBonus(amount); if(type==='project') applyProject(amount); save(); toast('Priliv dodat i raspoređen.');}
+function applyBonus(amount){const r=state.settings.bonusRules; state.funds.extraCredit+=amount*r.credit/100; state.funds.car+=amount*r.auto/100; state.funds.travel+=amount*r.travel/100; state.funds.safety+=amount*r.safety/100; state.funds.self+=amount*r.self/100;}
+function applyProject(amount){const r=state.settings.projectRules; state.funds.extraCredit+=amount*r.credit/100; state.funds.car+=amount*r.auto/100; state.funds.safety+=amount*r.safety/100; state.funds.self+=amount*r.self/100;}
+function toggleTask(id){const t=state.current.tasks.find(x=>x.id===id); if(!t)return; t.done=!t.done; t.doneDate=t.done?new Date().toISOString().slice(0,10):null; if(t.done){ if(id==='ai')state.funds.ai+=t.amount; if(id==='sigurnost')state.funds.safety+=t.amount; if(id==='registracija')state.funds.registration+=t.amount; if(id==='kredit_extra')state.funds.extraCredit+=t.amount;} save(); toast(t.done?'Označeno kao plaćeno/done.':'Vraćeno kao nedovršeno.');}
+function closeMonth(){if(!confirm('Zaključiti '+monthLabel(state.current.year,state.current.month)+' i otvoriti sljedeći mjesec?'))return; const idx=state.loan.principalIndex; const principalPaid=principal[idx]||0; state.history.unshift({label:monthLabel(state.current.year,state.current.month),closedAt:new Date().toISOString().slice(0,10),income:totalIncome(),tasks:tasksSum(),remaining:remaining(),incomes:state.current.incomes,tasks:state.current.tasks,principalPaid,funds:JSON.parse(JSON.stringify(state.funds))}); state.loan.principalIndex=Math.min(state.loan.principalIndex+1,principal.length-1); const nm=nextMonth(state.current.year,state.current.month); state.current=baseMonth(nm.y,nm.m); save(); toast('Mjesec zaključen. Otvoren je '+monthLabel(nm.y,nm.m)+'.')}
+function resetAll(){if(confirm('Ovo briše sve podatke iz aplikacije. Sigurno?')){state=fresh();save()}}
+function renderDashboard(){const s=document.getElementById('screen-dashboard');const loanLeft=Math.max(0,33-state.loan.principalIndex);s.innerHTML=`
+ <div class="card"><div class="row"><div><div class="muted small">Tekući mjesec</div><div class="big">${monthLabel(state.current.year,state.current.month)}</div></div><span class="pill">${loanLeft} rata kredita</span></div></div>
+ <div class="kpi"><div class="card"><div class="muted small">Prilivi ovaj mjesec</div><div class="big">${KM(totalIncome())}</div></div><div class="card"><div class="muted small">Planirane obaveze</div><div class="big">${KM(tasksSum())}</div></div></div>
+ <div class="card"><div class="row"><div><div class="muted small">Razlika mjeseca</div><div class="big ${remaining()<0?'danger':'oktext'}">${KM(remaining())}</div></div><button class="btn secondary" onclick="closeMonth()">Zaključi mjesec →</button></div><div class="small muted">Ako je minus, mjesec je pretežak i treba smanjiti fondove ili troškove. Ako je plus, može ići u sigurnost/kredit.</div></div>
+ <div class="card"><div class="section-title">Danas / obaveze</div>${state.current.tasks.map(taskHtml).join('')}</div>
+ <div class="card"><div class="section-title">Stanje fondova</div>${fundRows()}</div>`}
+function renderIncome(){const s=document.getElementById('screen-income');const d=new Date().toISOString().slice(0,10);s.innerHTML=`
+ <div class="card"><div class="section-title">Dodaj priliv</div><div class="formgrid"><div><label>Tip</label><select id="incType"><option value="salary">Plata</option><option value="bonus">Bonus</option><option value="project">Privatni projekat</option><option value="other">Ostalo</option></select></div><div><label>Iznos KM</label><input id="incAmount" type="number" step="0.01" placeholder="2800"></div><div><label>Datum</label><input id="incDate" type="date" value="${d}"></div><div><label>Napomena</label><input id="incNote" placeholder="npr. AMUS plata"></div></div><br><button class="btn" onclick="addIncome()">Sačuvaj priliv</button></div>
+ <div class="card"><div class="section-title">Raspodjela bonusa</div><div class="small muted">Bonus: 40% kredit, 25% auto/sloboda, 20% putovanja, 10% sigurnost, 5% Benjamin fond.</div></div>
+ <div class="card"><div class="section-title">Raspodjela privatnog projekta</div><div class="small muted">Projekat: 50% kredit, 20% auto/sloboda, 20% sigurnost, 10% Benjamin fond.</div></div>
+ <div class="card"><div class="section-title">Prilivi ovog mjeseca</div>${state.current.incomes.length?state.current.incomes.map(i=>`<div class="historyItem"><div class="row"><b>${i.type}</b><span>${KM(i.amount)}</span></div><div class="tiny">${i.date} ${i.note||''}</div></div>`).join(''):'<div class="muted">Još nema unosa.</div>'}</div>`}
+function taskHtml(t){return `<div class="task ${t.done?'done':''}" onclick="toggleTask('${t.id}')"><div class="check">${t.done?'✓':''}</div><div><div class="title">${t.name}</div><div class="tiny">${t.done?('Done: '+t.doneDate):('Dospijeće/plan: '+t.dueDay+'. dan')}</div></div><div class="money">${KM(t.amount)}</div></div>`}
+function renderTasks(){document.getElementById('screen-tasks').innerHTML=`<div class="card"><div class="section-title">Mjesečne obaveze i fondovi</div>${state.current.tasks.map(taskHtml).join('')}</div><div class="card"><button class="btn secondary" onclick="closeMonth()">Zaključi mjesec → sljedeći</button></div>`}
+function fundRows(){const f=state.funds;const rows=[['AI Academy',f.ai,1800],['Sigurnosni fond',f.safety,6000],['Auto / sloboda',f.car,12000],['Putovanja',f.travel,2500],['Registracija',f.registration,700],['Dodatno za kredit',f.extraCredit,8000],['Benjamin fond',f.self,1000]];return rows.map(([n,v,g])=>`<div style="margin:12px 0"><div class="row"><b>${n}</b><span>${KM(v)} / ${KM(g)}</span></div><div class="bar"><div class="fill" style="width:${Math.min(100,v/g*100)}%"></div></div></div>`).join('')}
+function renderFunds(){document.getElementById('screen-funds').innerHTML=`<div class="card"><div class="section-title">Fondovi</div>${fundRows()}</div><div class="card"><div class="section-title">Preporuka za keš/karticu</div><div class="small muted">Drži operativni novac na kartici/računu, sigurnosni fond odvojeno, a kući samo razuman keš za hitno — npr. 500–1000 KM, ne sve.</div></div>`}
+function renderHistory(){document.getElementById('screen-history').innerHTML=`<div class="card"><div class="section-title">Finalna historija</div>${state.history.length?state.history.map(h=>`<div class="historyItem"><div class="row"><b>${h.label}</b><span>${KM(h.income)}</span></div><div class="tiny">Zaključeno: ${h.closedAt} · Troškovi/plan: ${KM(h.tasks)} · Razlika: ${KM(h.remaining)} · Glavnica kredita: ${KM(h.principalPaid)}</div></div>`).join(''):'<div class="muted">Još nema zaključenih mjeseci.</div>'}</div><div class="card"><button class="btn bad" onclick="resetAll()">Resetuj sve podatke</button></div>`}
+function render(){document.getElementById('todayLine').textContent='Danas je '+new Date().toLocaleDateString('bs-BA',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});renderDashboard();renderIncome();renderTasks();renderFunds();renderHistory()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));document.getElementById('screen-'+b.dataset.screen).classList.remove('hidden')});
+render();
+</script>
+</body>
+</html>
